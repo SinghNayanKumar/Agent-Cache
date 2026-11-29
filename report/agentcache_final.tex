@@ -255,7 +255,7 @@ At concurrency one, each request costs $\sim$1.68 s, of which the time to first 
 
 \paragraph{Limitations.} Single GPU, one 7B model, concurrency one, 128-token outputs; synthetic trees at depth 2 (4$\times$4 on 3 tasks only); E2 at one seed; real traces without branching; top-20 log-probabilities instead of full logits; budgets defined on a cap we impose, not on natural memory exhaustion; some E2 points on A40/H200 rather than A100.
 
-\paragraph{Future work.} The regime where this should matter is many concurrent agents sharing one GPU, long contexts and larger models, where KV capacity, not decode, bounds throughput: there, freeing a closed branch admits another request. Lower-cost events (piggybacked on the next request instead of a separate call), lifecycle-aware admission control, and traces from agents that actually branch (tree search over fixes) are the next steps.
+\paragraph{Future work.} An untested hypothesis is that the policy could matter with many concurrent agents on one GPU, long contexts and larger models, if KV capacity rather than decode bounds throughput, so that freeing a closed branch admits another request. Our data do not support or refute it: at the midterm's budgets even four of our tasks would fit in GPU memory, and B1\_branch already matches A0 when events are reliable. Lower-cost events (piggybacked on the next request instead of a separate call), lifecycle-aware admission control, and traces from agents that actually branch (tree search over fixes) are the next steps.
 
 \section*{Team Member Contributions}
 {\raggedright
