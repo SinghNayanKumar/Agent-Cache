@@ -1,0 +1,717 @@
+{
+  "patch_commit": "sha256:5f7b5e226a5eeeca7f35",
+  "started_unix": 1795646658.6226616,
+  "cap_tokens": 6000,
+  "model": "/work/nvme/bjyy/sgiovanetti/hf/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "servers": [
+    {
+      "server": "a0",
+      "cases": {
+        "case_shared_root": {
+          "status": "pass",
+          "b_output_stable": true,
+          "seconds": 1.2,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_parent_closes": {
+          "status": "pass",
+          "seconds": 1.2,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_duplicates": {
+          "status": "pass",
+          "seconds": 0.3,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_abandon_running": {
+          "status": "pass",
+          "abandon_running_response": {
+            "reclaimed_tokens": 0,
+            "deferred_locked_tokens": 800
+          },
+          "seconds": 11.7,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_lru_then_abandon": {
+          "status": "pass",
+          "lru_abandon": {
+            "stale_refs": null,
+            "reclaimed_tokens": null,
+            "skipped_shared": null
+          },
+          "seconds": 2.1,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_split_after_fork": {
+          "status": "pass",
+          "seconds": 0.7,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_generated_differs": {
+          "status": "pass",
+          "seconds": 0.7,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_same_suffix": {
+          "status": "pass",
+          "seconds": 0.5,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_close_reopen": {
+          "status": "pass",
+          "reopen_cached_tokens": 0,
+          "reopen_outputs_equal": true,
+          "seconds": 1.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_many_cycles": {
+          "status": "pass",
+          "seconds": 9.5,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_missing_close": {
+          "status": "pass",
+          "seconds": 0.5,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_nested_forks": {
+          "status": "pass",
+          "abandon_middle": {
+            "reclaimed_tokens": 7,
+            "skipped_shared": null,
+            "candidate_nodes": 1
+          },
+          "abandon_leaf": {
+            "reclaimed_tokens": 524,
+            "skipped_shared": null,
+            "candidate_nodes": 5
+          },
+          "seconds": 1.2,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_cancel_during_copy": {
+          "status": "pass",
+          "after_cancel": {
+            "protected_tokens": 0,
+            "deferred_nodes": 0
+          },
+          "abandon": {
+            "reclaimed_tokens": 1518,
+            "reclaimed_host_tokens": 0,
+            "deferred_locked_tokens": null,
+            "deferred_pending_nodes": null
+          },
+          "seconds": 1.7,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_cascade_close": {
+          "status": "pass",
+          "cascade": {
+            "closed_branches": 2,
+            "reclaimed_tokens": 414,
+            "candidate_nodes": 4
+          },
+          "seconds": 1.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        }
+      },
+      "ok": true,
+      "capabilities": {
+        "schema": 1,
+        "physical_reclamation": true,
+        "exact_context": true,
+        "host_tier": false,
+        "sync_transfers": false,
+        "priority_only": false,
+        "page_size": 1,
+        "patch_commit": "sha256:5f7b5e226a5eeeca7f35"
+      },
+      "baseline_available_tokens": 6000
+    },
+    {
+      "server": "a1",
+      "cases": {
+        "case_shared_root": {
+          "status": "pass",
+          "b_output_stable": true,
+          "seconds": 1.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_parent_closes": {
+          "status": "pass",
+          "seconds": 1.2,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_abandon_running": {
+          "status": "FAIL",
+          "abandon_running_response": {
+            "reclaimed_tokens": 0,
+            "deferred_locked_tokens": 800
+          },
+          "error": "deferred nodes left after the request finished: {'available_tokens': 4801, 'evictable_tokens': 1199, 'protected_tokens': 0, 'branches_open': 0, 'branches_closed': 1, 'deferred_nodes': 2, 'bytes_per_token': 57353, 'host_tier': True, 'priority_only': False, 'prioritized_nodes': 0, 'counters': {'event_open': 1, 'record_owned': 1, 'abandon_deferred_locked_tokens': 800, 'abandon_reclaimed_tokens': 0, 'abandon_reclaimed_bytes': 0, 'abandon_reclaimed_host_tokens': 0, 'abandon_reclaimed_host_bytes': 0, 'event_abandon': 1, 'record_orphan': 1, 'retry_deferred_pending_nodes': 1, 'retry_deferred_locked_tokens': 800, 'retry_reclaimed_tokens': 0, 'retry_reclaimed_bytes': 0, 'retry_reclaimed_host_tokens': 0, 'retry_reclaimed_host_bytes': 0}, 'host_available_tokens': 10802, 'logical_sessions': 1}",
+          "seconds": 11.7,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_split_after_fork": {
+          "status": "pass",
+          "seconds": 0.7,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_many_cycles": {
+          "status": "pass",
+          "seconds": 9.5,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_suspend_resume": {
+          "status": "pass",
+          "live_after_pressure": {
+            "cached_tokens": 600,
+            "cached_device_tokens": 600
+          },
+          "resume_cached": {
+            "cached_tokens": 799,
+            "cached_device_tokens": 500,
+            "cached_host_tokens": 299
+          },
+          "seconds": 4.1,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_suspend_no_pressure": {
+          "status": "pass",
+          "cached": {
+            "cached_tokens": 600,
+            "cached_device_tokens": 600,
+            "cached_host_tokens": 0
+          },
+          "seconds": 2.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_abandon_host_only": {
+          "status": "pass",
+          "host_available": [
+            5985,
+            11387
+          ],
+          "seconds": 3.2,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_abandon_during_load": {
+          "status": "FAIL",
+          "load_cached_host": 1500,
+          "abandon_during_load": {
+            "deferred_locked_tokens": 1510,
+            "deferred_pending_nodes": null,
+            "reclaimed_tokens": 4096,
+            "reclaimed_host_tokens": 4516
+          },
+          "error": "deferred/sanity after load race: {'available_tokens': 4291, 'evictable_tokens': 1709, 'protected_tokens': 0, 'branches_open': 0, 'branches_closed': 2, 'deferred_nodes': 3, 'bytes_per_token': 57353, 'host_tier': True, 'priority_only': False, 'prioritized_nodes': 0, 'counters': {'event_open': 2, 'record_owned': 5, 'suspend_deprioritized_nodes': 2, 'suspend_deprioritized_tokens': 1507, 'event_suspend': 1, 'abandon_deferred_pending_nodes': 1, 'abandon_deferred_locked_tokens': 5606, 'abandon_reclaimed_tokens': 4096, 'abandon_reclaimed_bytes': 234917888, 'abandon_reclaimed_host_tokens': 4516, 'abandon_reclaimed_host_bytes': 258965504, 'event_abandon': 2, 'event_resume': 1, 'abandon_reclaimed_nodes': 3, 'record_orphan': 1, 'retry_deferred_pending_nodes': 1, 'retry_deferred_locked_tokens': 1510, 'retry_reclaimed_tokens': 0, 'retry_reclaimed_bytes': 0, 'retry_reclaimed_host_tokens': 0, 'retry_reclaimed_host_bytes': 0}, 'host_available_tokens': 10292, 'sanity_check': 'ok', 'logical_sessions': 2}",
+          "seconds": 8.6,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_nested_forks": {
+          "status": "pass",
+          "abandon_middle": {
+            "reclaimed_tokens": 7,
+            "skipped_shared": null,
+            "candidate_nodes": 1
+          },
+          "abandon_leaf": {
+            "reclaimed_tokens": 524,
+            "skipped_shared": null,
+            "candidate_nodes": 5
+          },
+          "seconds": 1.2,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_cancel_during_copy": {
+          "status": "pass",
+          "after_cancel": {
+            "protected_tokens": 0,
+            "deferred_nodes": 0
+          },
+          "abandon": {
+            "reclaimed_tokens": 1511,
+            "reclaimed_host_tokens": 1518,
+            "deferred_locked_tokens": null,
+            "deferred_pending_nodes": null
+          },
+          "seconds": 3.8,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_host_exhaustion": {
+          "status": "pass",
+          "seconds": 16.3,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        }
+      },
+      "ok": false,
+      "capabilities": {
+        "schema": 1,
+        "physical_reclamation": true,
+        "exact_context": true,
+        "host_tier": true,
+        "sync_transfers": false,
+        "priority_only": false,
+        "page_size": 1,
+        "patch_commit": "sha256:5f7b5e226a5eeeca7f35"
+      },
+      "baseline_available_tokens": 6000
+    },
+    {
+      "server": "a1sync",
+      "cases": {
+        "case_suspend_resume": {
+          "status": "pass",
+          "live_after_pressure": {
+            "cached_tokens": 600,
+            "cached_device_tokens": 600
+          },
+          "resume_cached": {
+            "cached_tokens": 799,
+            "cached_device_tokens": 500,
+            "cached_host_tokens": 299
+          },
+          "seconds": 4.2,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_sync_flag": {
+          "status": "pass",
+          "sync_load_waits": 1,
+          "cached_host": 800,
+          "seconds": 2.8,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        }
+      },
+      "ok": true,
+      "capabilities": {
+        "schema": 1,
+        "physical_reclamation": true,
+        "exact_context": true,
+        "host_tier": true,
+        "sync_transfers": true,
+        "priority_only": false,
+        "page_size": 1,
+        "patch_commit": "sha256:5f7b5e226a5eeeca7f35"
+      },
+      "baseline_available_tokens": 6000
+    },
+    {
+      "server": "a0prio",
+      "cases": {
+        "case_priority_only": {
+          "status": "pass",
+          "abandon": {
+            "reclaimed_tokens": null,
+            "deprioritized_tokens": 307
+          },
+          "seconds": 1.8,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": true,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        }
+      },
+      "ok": true,
+      "capabilities": {
+        "schema": 1,
+        "physical_reclamation": true,
+        "exact_context": true,
+        "host_tier": false,
+        "sync_transfers": false,
+        "priority_only": true,
+        "page_size": 1,
+        "patch_commit": "sha256:5f7b5e226a5eeeca7f35"
+      },
+      "baseline_available_tokens": 6000
+    }
+  ],
+  "all_pass": false
+}

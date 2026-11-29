@@ -134,3 +134,16 @@ A0 should pass these before a speed comparison. Any failure blocks A0 claims. Ho
 ## 6. Attribution control
 
 Compare A0 with B1_branch, which uses upstream per-branch session IDs and closes them on abandonment. If the built-in policy performs similarly, report that outcome. A new endpoint name or identical LRU behavior is not a systems contribution.
+
+## 7. A1: lifecycle policy on the HiCache host tier
+
+In SGLang v0.5.23 HiCache is not a separate tree: `create_unified_radix_cache` builds a `UnifiedRadixCache` and calls `init_hicache` when `--enable-hierarchical-cache` is set (`mem_cache/registry.py`). A1 is A0's ownership model applied to that tree, so device and host residency of a node are both visible to the same reverse index.
+
+- **Capability.** `/agentcache/capabilities` adds `"host_tier": true` only when the hierarchical cache is active. The harness requires it for A1 and refuses to measure otherwise.
+- **Suspend.** A suspended branch's exclusively owned nodes become preferred device-eviction candidates whose KV is backed up to host (write-through already keeps a host copy; under `write_back` the backup must complete before the device pages are freed). Shared ancestors keep the ordinary policy.
+- **Resume.** Prefetch/load back only nodes on the resumed branch's path. A request must never read device pages whose load is still in flight: use the controller's existing layer-wise completion counter (`register_hicache_layer_transfer_counter`) or an equivalent event, never a sleep.
+- **Abandon.** Free device and host copies of nodes with no surviving owner, including entries already demoted to host. A host-only node freed by abandon must be removed from the host pool's accounting exactly once (same stale-reference rules as §3).
+- **Transfer synchronization flag.** `--agentcache-sync-transfers` (E3 ablation) waits for each load-back to complete before scheduling the request, instead of overlapping it with compute. Report it only if the overlap path is the default.
+- **Accounting.** Keep upstream's `load_back_*`, `hicache_backup_*` and `hicache_dropped_tokens_total` counters correct; the harness derives per-task transfer volume and latency from them. Add per-event counters for host bytes freed by abandon.
+
+Additional acceptance cases for A1: suspend → host-only → resume restores identical outputs; abandon of a host-only branch frees host slots without touching a live sibling; abandon during an in-flight load-back defers the free until the copy completes; host pool exhaustion falls back to recomputation, not an error.

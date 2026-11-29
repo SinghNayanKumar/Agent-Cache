@@ -1,0 +1,642 @@
+{
+  "patch_commit": "sha256:407fa1717b9b85fe1e8d",
+  "started_unix": 1795645274.636594,
+  "cap_tokens": 6000,
+  "model": "/work/nvme/bjyy/sgiovanetti/hf/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "servers": [
+    {
+      "server": "a0",
+      "cases": {
+        "case_shared_root": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_parent_closes": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_duplicates": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_abandon_running": {
+          "status": "FAIL",
+          "error": "event open D rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_lru_then_abandon": {
+          "status": "FAIL",
+          "error": "event open E rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_split_after_fork": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_generated_differs": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_same_suffix": {
+          "status": "FAIL",
+          "error": "event open X rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_close_reopen": {
+          "status": "FAIL",
+          "error": "event open G rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_many_cycles": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_missing_close": {
+          "status": "FAIL",
+          "error": "event open H rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_nested_forks": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_cancel_during_copy": {
+          "status": "FAIL",
+          "error": "event open C rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_cascade_close": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        }
+      },
+      "ok": false,
+      "capabilities": {
+        "schema": 1,
+        "physical_reclamation": true,
+        "exact_context": true,
+        "host_tier": false,
+        "sync_transfers": false,
+        "priority_only": false,
+        "page_size": 1,
+        "patch_commit": "sha256:407fa1717b9b85fe1e8d"
+      },
+      "baseline_available_tokens": 6000
+    },
+    {
+      "server": "a1",
+      "cases": {
+        "case_shared_root": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_parent_closes": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_abandon_running": {
+          "status": "FAIL",
+          "error": "event open D rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_split_after_fork": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_many_cycles": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_suspend_resume": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_suspend_no_pressure": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_abandon_host_only": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_abandon_during_load": {
+          "status": "FAIL",
+          "error": "event open L rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_nested_forks": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_cancel_during_copy": {
+          "status": "FAIL",
+          "error": "event open C rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_host_exhaustion": {
+          "status": "FAIL",
+          "error": "event open h0 rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        }
+      },
+      "ok": false,
+      "capabilities": {
+        "schema": 1,
+        "physical_reclamation": true,
+        "exact_context": true,
+        "host_tier": true,
+        "sync_transfers": false,
+        "priority_only": false,
+        "page_size": 1,
+        "patch_commit": "sha256:407fa1717b9b85fe1e8d"
+      },
+      "baseline_available_tokens": 6000
+    },
+    {
+      "server": "a1sync",
+      "cases": {
+        "case_suspend_resume": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        },
+        "case_sync_flag": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": true,
+            "priority_only": false,
+            "prioritized_nodes": 0,
+            "host_available_tokens": 12001,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        }
+      },
+      "ok": false,
+      "capabilities": {
+        "schema": 1,
+        "physical_reclamation": true,
+        "exact_context": true,
+        "host_tier": true,
+        "sync_transfers": true,
+        "priority_only": false,
+        "page_size": 1,
+        "patch_commit": "sha256:407fa1717b9b85fe1e8d"
+      },
+      "baseline_available_tokens": 6000
+    },
+    {
+      "server": "a0prio",
+      "cases": {
+        "case_priority_only": {
+          "status": "FAIL",
+          "error": "event open R rejected: {'success': False, 'error': \"AttributeError: 'RustUnifiedTreeCore' object has no attribute '_node_arena'\", 'ack_event_id': 0}",
+          "seconds": 0.0,
+          "reconcile": {
+            "available_tokens": 6000,
+            "evictable_tokens": 0,
+            "protected_tokens": 0,
+            "branches_open": 0,
+            "branches_closed": 0,
+            "deferred_nodes": 0,
+            "bytes_per_token": 57353,
+            "host_tier": false,
+            "priority_only": true,
+            "prioritized_nodes": 0,
+            "sanity_check": "ok",
+            "logical_sessions": 0
+          }
+        }
+      },
+      "ok": false,
+      "capabilities": {
+        "schema": 1,
+        "physical_reclamation": true,
+        "exact_context": true,
+        "host_tier": false,
+        "sync_transfers": false,
+        "priority_only": true,
+        "page_size": 1,
+        "patch_commit": "sha256:407fa1717b9b85fe1e8d"
+      },
+      "baseline_available_tokens": 6000
+    }
+  ],
+  "all_pass": false
+}

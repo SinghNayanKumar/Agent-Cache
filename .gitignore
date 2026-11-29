@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+# Windows download markers copied with the midterm files
+*:Zone.Identifier
+# LaTeX build artifacts (report/agentcache_final.pdf is kept)
+report/*.aux
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/*.bbl
+report/*.blg
+# Raw runs and traces stay on Delta (see README)
+runs/
+traces/
+logs/

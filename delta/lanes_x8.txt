@@ -1,0 +1,1 @@
+# retired 27/11 10:30: x8 jobs pending 9+ h; e2_paper_ac moved to lanes_a100.txt (same A100-40GB type)

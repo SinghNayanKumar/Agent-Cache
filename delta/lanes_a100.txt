@@ -1,0 +1,3 @@
+# A100x4-interactive, 1 GPU, multi2.sbatch (per-mode locks). 28/11 16:05 CST: all remaining modes, B3 first; modes held
+# by a live x8 job are skipped (work stealing). Same GPU model (A100-SXM4-40GB) on both chains.
+e1_bmax_b3_ac e1_bmax_b1_ac e2_ac_tail e3_sync
