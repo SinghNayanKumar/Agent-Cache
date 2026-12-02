@@ -1,0 +1,2 @@
+# Confirmatory v3, A100-SXM4-40GB family (fE1 + revisit + last N=1 pilot cell). Same list on every A100 lane: lock dirs split the work.
+conc_fE1_fe1b100 conc_fE1_fe1q100 conc_fE1_fe1b101 conc_fE1_fe1q101 conc_fE1_fe1b102 conc_fE1_fe1q102 single_widelong conc_frev300_fbrev conc_frev300_fqrev conc_frev301_fbrev conc_frev301_fqrev conc_frev302_fbrev conc_frev302_fqrev

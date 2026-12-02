@@ -1,0 +1,2 @@
+# Confirmatory v3, A40 family: real traces (same GPU as the paper real-trace runs), then pilot leftovers.
+conc_freal_fbreal100 conc_freal_fqreal100 conc_freal_fbreal101 conc_freal_fqreal101 conc_freal_fbreal102 conc_freal_fqreal102 conc_long_bmax conc_wide_bmax conc_wide_q

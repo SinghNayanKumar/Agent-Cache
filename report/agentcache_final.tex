@@ -1,5 +1,6 @@
 % AgentCache final report (11-868). MLSys 2024 template, as in the midterm.
 % Build: latexmk -pdf agentcache_final.tex   (figure data: python3 ../results/make_figure_data.py)
+% E5 figure data: python3 ../sandbox/concurrency/make_figure_data_conc.py (reads results_confirmatory.md)
 \documentclass{article}
 
 \usepackage{microtype}
@@ -50,7 +51,7 @@
 \mlsysaffiliation{team}{}
 \vskip 0.2in
 \begin{abstract}
-Tool-using agents explore several branches of a shared prefix, and their KV state competes for a fixed GPU budget. We built AgentCache, an SGLang plugin that receives explicit fork, suspend, resume and abandon events, frees the state that only closed branches reach, and optionally keeps suspended branches in a host tier. It keeps the full context of every request, so outputs are unchanged: the plugin passes 29/29 GPU acceptance cases and an output check against a no-reuse reference. We replayed synthetic branching trees and real SWE-agent trajectories with Qwen2.5-Coder-7B on A100 GPUs, against LRU, session-aware caching and HiCache, in 38 paired runs. Under memory pressure AgentCache cuts recomputed prompt tokens by 6\% relative to LRU (0.318 to 0.299 of prompt tokens) and nearly removes LRU eviction, but end-to-end time does not improve: paired speedups stay within 0.991--1.005 at every point, and one SGLang session per branch, closed on abandon, does as well. The CPU tier costs 0.5--0.9\% of wall time and matches HiCache exactly. At concurrency one with 128-token outputs, decoding dominates and prefill savings are bounded below 1\%. We report this as a negative result and describe where the policy could matter.
+Tool-using agents explore several branches of a shared prefix, and their KV state competes for a fixed GPU budget. We built AgentCache, an SGLang plugin that receives explicit fork, suspend, resume and abandon events, frees the state that only closed branches reach, and optionally keeps suspended branches in a host tier. It keeps the full context of every request, so outputs are unchanged: the plugin passes 29/29 GPU acceptance cases and an output check against a no-reuse reference. We replayed synthetic branching trees and real SWE-agent trajectories with Qwen2.5-Coder-7B on A100 GPUs, against LRU, session-aware caching and HiCache, in 38 paired runs. Under memory pressure AgentCache cuts recomputed prompt tokens by 6\% relative to LRU (0.318 to 0.299 of prompt tokens) and nearly removes LRU eviction, but end-to-end time does not improve: paired speedups stay within 0.991--1.005 at every point, and one SGLang session per branch, closed on abandon, does as well. The CPU tier costs 0.5--0.9\% of wall time and matches HiCache exactly. At concurrency one with 128-token outputs, decoding dominates and prefill savings are bounded below 1\%. A preregistered follow-up with 4--32 agents sharing one GPU (207 cells) shows where lifecycle knowledge does matter: once concurrency creates KV pressure, closing finished branches shortens the makespan of a fixed task set by 5--15\%. One session per branch captures this gain when events are reliable and loses it when closes are missing or late. AgentCache keeps the lowest recomputation in both cases, but each of its events waits for the scheduler (up to 11\% of task time), so it gains only at the highest pressure (up to 11\%), and past saturation it frees shared state and falls behind LRU. We report the negative result, the conditions under which the policy pays, and the causes of its failures.
 \end{abstract}
 ]
 
@@ -64,7 +65,8 @@ Engines already share prefix state (RadixAttention), keep state in host memory (
 \item An SGLang plugin (1{,}050 lines, no fork of the engine) that adds a lifecycle API, branch ownership over the radix tree, reference-safe reclamation of closed branches, and an optional host tier built on HiCache (\S\ref{sec:impl}).
 \item A correctness suite of 29 GPU acceptance cases covering the midterm's corner cases, and an output check against a no-reuse reference (RQ3).
 \item A paired evaluation on NCSA Delta: 7 policies, 5 experiments, 38 runs, synthetic and real traces, with task-level bootstrap intervals (\S\ref{sec:exp}).
-\item A measured negative result: lifecycle knowledge reduces recomputation and eviction but not latency at this scale, a simpler session-per-branch baseline matches it, and the CPU tier adds cost without hits (\S\ref{sec:analysis}).
+\item A measured negative result: lifecycle knowledge reduces recomputation and eviction but not latency at concurrency one, a simpler session-per-branch baseline matches it, and the CPU tier adds cost without hits (\S\ref{sec:analysis}).
+\item A preregistered follow-up with 4--32 agents sharing one GPU (207 cells, \S\ref{sec:conc}): where closing branches shortens makespan (5--15\%), what AgentCache's events cost, and a measured failure past saturation.
 \end{itemize}
 
 \section{Related Work and Background}
@@ -76,12 +78,15 @@ Engines already share prefix state (RadixAttention), keep state in host memory (
 
 \paragraph{Explicit agent cache control.} Cache Engineering for Agents gives the agent cache operations and an engine that accounts for them~\citep{cacheengineering}. AgentCache is narrower: exact-prefix residency and reference-safe reclamation driven by branch lifecycle events, measured against the closest existing SGLang policies.
 
+\paragraph{Concurrent agents on a shared KV pool.} KVFlow evicts radix-tree nodes by workflow structure and reports its largest gains with many concurrent workflows~\citep{kvflow}. PBKV evicts the caches of finished workflows first and notes that below a concurrency threshold evictions are too rare to separate any policy~\citep{pbkv}, which matches our result at concurrency one. TokenCake~\citep{tokencake} and Continuum~\citep{continuum} manage KV residency across tool calls under multi-agent load. All of them create pressure through concurrency, and none uses explicit abandon signals from a branching agent under an exactness contract; our follow-up (RQ5) tests that case.
+
 \section{Methodology}
 \subsection{Research Questions}
 \textbf{RQ1:} Under memory pressure, does explicit abandonment reduce switch TTFT and recomputed prompt tokens beyond LRU and session-aware caching? (E1, E2)
 \textbf{RQ2:} Does host retention of suspended branches reduce revisit cost enough to offset transfer and policy overhead, compared with HiCache? (E3)
 \textbf{RQ3:} Are outputs and reference lifetimes preserved under shared prefixes, cancellations and asynchronous copies? (acceptance tests, E0)
 \textbf{RQ4:} When does the policy fail to help: append-only traces, low reuse, missing or late events, a working set that fits? (E2, E4, real traces)
+\textbf{RQ5:} When several agents share one GPU, does closing finished branches shorten the time to complete a fixed task set, and does the answer survive unreliable events and overload? (E5)
 
 \subsection{State and Exactness Contract}
 The physical cache stays SGLang's radix tree over token IDs. A logical registry holds one handle per \texttt{(session, branch)} with a parent, a checkpoint and a state (live, suspended, closed). Each handle owns the tree paths its requests used. Ownership is shared, not an exclusive label: a node is reclaimable only when no live or suspended handle reaches it. Requests always carry their full prompt; a node evicted or freed by mistake costs a recompute, never a wrong output. Active requests and pending copies stay hard-protected by the engine's lock counts; branch ownership is only a residency preference.
@@ -145,6 +150,8 @@ Counters for reclaimed, deferred and skipped tokens are exported by \texttt{/age
 
 \paragraph{Harness.} The replay harness (\texttt{agentcache/}) generates token-exact branching trees with depth, fan-out, observation size and revisit probability (\texttt{traces.py}); it decides abandon versus suspend when a subtree finishes. \texttt{runner.py} starts one server per cell, verifies its effective flags through \texttt{/server\_info}, warms up, flushes the cache before each task, replays with a fixed output length, and checkpoints every finished task so a cell interrupted by a Slurm time limit resumes with the same measurement. \texttt{analysis.py} computes the metrics and paired bootstrap intervals. On Delta, \texttt{delta/multi2.sbatch} runs one experiment per GPU lane with per-mode lock directories, so several job chains can steal pending work without running a mode twice. 69 CPU tests (fake engine) cover the harness and the plugin's logic.
 
+\paragraph{Concurrent replay.} For E5, \texttt{sandbox/concurrency/conc\_runner.py} reuses the harness's \texttt{replay} unchanged: $N$ threads, one per agent, take tasks from a shared queue, each in its own session namespace, so events and requests of different agents interleave at one server started with \texttt{--max-running-requests}~$N$. The cache is reset once per cell, not per task, so an interrupted cell is rerun from scratch.
+
 \section{Experiments}
 \label{sec:exp}
 \paragraph{Setup.} SGLang (pinned container digest) with Qwen2.5-Coder-7B-Instruct~\citep{qwencoder}, BF16, context 16{,}384, concurrency 1, greedy decoding with 128 output tokens per request. One NVIDIA A100-SXM4-40GB per cell for E1, E3, E4 and Table~\ref{tab:main}; A40 or H200 for some E2 points and the real traces. All policies of one run share one GPU type, so every paired comparison is within one GPU model.
@@ -158,6 +165,8 @@ Counters for reclaimed, deferred and skipped tokens are exported by \texttt{/age
 \paragraph{Metrics and statistics.} $P$ = prompt tokens, $H_G$ = tokens reused on the GPU, $H_C$ = tokens loaded back from the host, $R$ = recomputed tokens, from the engine's per-request accounting; \RP{} is the main efficiency metric. Latency: switch TTFT (requests that change branch) p50/p95, and total trace wall time. Speedup = B0 wall / policy wall per task, geometric mean over tasks, 95\% bootstrap interval over tasks. Three seeds (100--102) shuffle cell and trace order for E1, E3, E4 and the real traces; E2 uses one.
 
 \paragraph{Deviations from the midterm protocol.} (1) A100/A40/H200 on Delta instead of L40S. (2) Default depth 2 instead of 4: a depth-4 cell costs $\sim$12$\times$ more requests; the 4$\times$4 tree ran once on 3 tasks. (3) The 8{,}192-token observation fits the 16{,}384 context only at depth 1. (4) E2 at one seed (paired intervals are mostly within $\pm$0.4\%). (5) E0 compares top-20 log-probabilities, since SGLang returns no full logits; the tolerance is the stock cache's own error (B0 vs NC) rather than repeated baseline runs. (6) Both budget bases are reported. (7) E3's A0/A1 cells are the E1 cells (identical configuration).
+
+\paragraph{Concurrent follow-up (E5).} The runs above use one agent, as the midterm specified. A follow-up tests agents that compete for one KV pool; its hypotheses, grid and analysis were written down before any cell ran (\texttt{sandbox/concurrency/CONFIRMATORY.md}). The only change is concurrency; model, container, plugin build, output length and \RP{} accounting are those above. Workloads: (i) the E1 tree with exactly the 30 tasks of E1; (ii) the same tree with revisit probability 0.75 (32 tasks per trace seed, 3 seeds); (iii) a stress tree with fan-out 6, 4{,}096-token observations and revisit 0.75 (32 tasks per trace seed, 3 seeds); (iv) the 20 real trajectories; (v) the E4 perturbation of (i), added after the first results and declared as such in the protocol. Budgets are the midterm's literal ones, $B_{\max}$ and 25\% of it, with $N$ from 4 to 32; policies B0, B1\_branch and A0; 207 cells. Synthetic cells ran on the A100, real traces on an A40, and (i) was repeated on an H200. The primary metric is the makespan of the task set relative to B0 (below 1 is faster), paired by seed: mean of three seeds with a 95\% $t$-interval. Cells are capped at 2{,}000 s (1{,}080 s at the declared saturation point, the stress tree with $N{=}32$); only saturation cells reached the cap.
 
 \section{Analysis, Ablations and Findings}
 \label{sec:analysis}
@@ -248,14 +257,91 @@ A1's extra gain over A0 comes entirely from HiCache. A1 and B2 have identical \R
 \subsection{Why Fewer Recomputed Tokens Do Not Show Up}
 At concurrency one, each request costs $\sim$1.68 s, of which the time to first token (prefill plus scheduling) is $\sim$159 ms; the rest is decoding 128 tokens. Even if prefill time were proportional to recomputed tokens, a 6\% cut in \RP{} could save at most $\sim$0.6\% of wall time. A0 pays for its events instead: each lifecycle call is an HTTP round trip plus a scheduler control message, $\sim$130 ms per trace (B1\_branch: 25 ms), which adds 5 ms to a switch's TTFT once the preceding events are charged to it. Excluding those client round trips, A0's speedup at 25\% ws is 1.003 [1.002, 1.005], consistent with the bound. So the mechanism works as designed, but the quantity it improves is small at this scale.
 
-\paragraph{What works and what does not.} Works: exact, reference-safe reclamation (29/29 cases, E0, 0 failures); robust degradation when events are lost; a clear, measurable reduction in recomputation and eviction under pressure. Does not: any end-to-end gain at concurrency one; any advantage over one session per branch when events are reliable; the CPU tier, whose cost exceeds its hits on these workloads.
+\subsection{RQ5: Concurrent Agents on One GPU}
+\label{sec:conc}
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=0.5cm, y descriptions at=edge left}, width=0.34\textwidth, height=4.0cm,
+  xmode=log, log basis x=2, xlabel={Concurrent agents $N$}, ymin=0.78, ymax=1.09, ytick={0.8,0.85,0.9,0.95,1,1.05},
+  yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=2}, title style={font=\scriptsize, yshift=-5pt}]
+\nextgroupplot[title={E1 tree}, xtick={8,16,32}, xticklabels={8,16,32}, xmin=6.5, xmax=39,
+  ylabel={Makespan / B0 (lower is better)}, legend to name=conclegend, legend columns=2,
+  legend style={font=\scriptsize, draw=none, column sep=6pt}]
+\addplot[gray!60, dashed, no marks, line width=0.6pt, forget plot] coordinates {(6.5,1) (39,1)};
+\addplot[sB1b, error bars/.cd, y dir=both, y explicit] table[x=n,y=ratio,y error minus=lo,y error plus=hi] {data/conc_fE1_B1_branch.dat}; \addlegendentry{B1\_branch}
+\addplot[sA0, error bars/.cd, y dir=both, y explicit] table[x=n,y=ratio,y error minus=lo,y error plus=hi] {data/conc_fE1_A0.dat}; \addlegendentry{A0 AgentCache}
+\nextgroupplot[title={Revisit 0.75}, xtick={8,16,32}, xticklabels={8,16,32}, xmin=6.5, xmax=39]
+\addplot[gray!60, dashed, no marks, line width=0.6pt, forget plot] coordinates {(6.5,1) (39,1)};
+\addplot[sB1b, error bars/.cd, y dir=both, y explicit] table[x=n,y=ratio,y error minus=lo,y error plus=hi] {data/conc_frev_B1_branch.dat};
+\addplot[sA0, error bars/.cd, y dir=both, y explicit] table[x=n,y=ratio,y error minus=lo,y error plus=hi] {data/conc_frev_A0.dat};
+\nextgroupplot[title={Stress tree}, xtick={4,8,16}, xticklabels={4,8,16}, xmin=3.25, xmax=19.5]
+\addplot[gray!60, dashed, no marks, line width=0.6pt, forget plot] coordinates {(3.25,1) (19.5,1)};
+\addplot[sB1b, error bars/.cd, y dir=both, y explicit] table[x=n,y=ratio,y error minus=lo,y error plus=hi] {data/conc_fwl_B1_branch.dat};
+\addplot[sA0, error bars/.cd, y dir=both, y explicit] table[x=n,y=ratio,y error minus=lo,y error plus=hi] {data/conc_fwl_A0.dat};
+\end{groupplot}
+\end{tikzpicture}\\[-2pt]
+\pgfplotslegendfromname{conclegend}
+\vspace{-6pt}
+\caption{E5, makespan of a fixed task set relative to LRU at $B_{\max}$ (A100, mean of 3 seeds, 95\% $t$-interval). Closing branches pays once concurrency creates pressure; AgentCache needs more pressure than one session per branch to cover the cost of its events.}
+\label{fig:conc}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{E5 on the A100 (3 seeds per row). Makespan ratio = policy / B0, mean with 95\% $t$-interval (below 1 is faster). Per-task speedup = B0 task wall / policy task wall, geometric mean over tasks (above 1 is faster); ``A0 net'' excludes the time A0's agents wait in lifecycle calls, and ``events'' is that wait as a share of A0's task wall time.}
+\label{tab:conc}
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llr ccc cc cc r@{}}
+\toprule
+ & & & \multicolumn{3}{c}{\RP} & \multicolumn{2}{c}{Makespan ratio vs B0} & \multicolumn{2}{c}{Per-task speedup} & A0 \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Workload & Budget & $N$ & B0 & B1\_br. & A0 & B1\_branch & A0 & B1\_br. & A0 net & events \\
+\midrule
+E1 tree & $B_{\max}$ & 8 & 0.296 & 0.295 & 0.296 & 1.000 [0.999, 1.002] & 1.051 [1.044, 1.059] & 1.000 & 0.989 & 4.0\% \\
+ & & 16 & 0.301 & 0.295 & 0.296 & 0.993 [0.991, 0.995] & 1.056 [1.042, 1.071] & 1.006 & 1.000 & 5.7\% \\
+ & & 32 & 0.324 & 0.295 & 0.296 & 0.952 [0.939, 0.966] & 1.032 [1.015, 1.048] & 1.047 & 1.084 & 10.9\% \\
+ & 25\% & 4 & 0.301 & 0.295 & 0.296 & 0.997 [0.993, 1.002] & 1.033 [1.030, 1.036] & 1.003 & 0.995 & 2.7\% \\
+ & & 8 & 0.323 & 0.295 & 0.296 & 0.972 [0.966, 0.977] & 1.020 [1.016, 1.023] & 1.030 & 1.016 & 3.7\% \\
+ & & 12 & 0.388 & 0.325 & 0.325 & 0.932 [0.911, 0.953] & 0.980 [0.960, 1.000] & 1.078 & 1.075 & 4.9\% \\
+\addlinespace[2pt]
+E1 tree, & $B_{\max}$ & 32 & 0.323 & 0.332 & 0.308 & 1.020 [1.012, 1.029] & 1.048 [1.046, 1.051] & 0.976 & 1.062 & 10.7\% \\
+perturbed & 25\% & 8 & 0.323 & 0.332 & 0.313 & 1.011 [1.009, 1.012] & 1.034 [1.021, 1.046] & 0.989 & 1.001 & 3.7\% \\
+events (E4) & & 12 & 0.388 & 0.357 & 0.341 & 0.968 [0.945, 0.991] & 0.996 [0.975, 1.017] & 1.036 & 1.056 & 4.7\% \\
+\addlinespace[2pt]
+Revisit 0.75 & $B_{\max}$ & 8 & 0.212 & 0.210 & 0.210 & 0.999 [0.996, 1.003] & 1.056 [1.054, 1.058] & 1.001 & 0.974 & 2.9\% \\
+ & & 16 & 0.227 & 0.210 & 0.210 & 0.972 [0.964, 0.981] & 1.054 [1.046, 1.061] & 1.026 & 0.994 & 4.9\% \\
+ & & 32 & 0.308 & 0.244 & 0.249 & 0.879 [0.859, 0.900] & 0.969 [0.945, 0.994] & 1.140 & 1.148 & 10.3\% \\
+ & 25\% & 4 & 0.227 & 0.210 & 0.210 & 0.988 [0.984, 0.992] & 1.027 [1.024, 1.029] & 1.012 & 0.996 & 2.4\% \\
+ & & 8 & 0.307 & 0.236 & 0.238 & 0.924 [0.913, 0.935] & 0.979 [0.966, 0.991] & 1.083 & 1.054 & 3.0\% \\
+\addlinespace[2pt]
+Stress tree & $B_{\max}$ & 4 & 0.256 & 0.242 & 0.242 & 0.987 [0.984, 0.991] & 1.018 [1.012, 1.025] & 1.012 & 1.014 & 3.2\% \\
+ & & 8 & 0.265 & 0.243 & 0.243 & 0.963 [0.958, 0.968] & 1.004 [0.994, 1.014] & 1.036 & 1.038 & 4.2\% \\
+ & & 16 & 0.386 & 0.296 & 0.302 & 0.850 [0.797, 0.904] & 0.887 [0.843, 0.931] & 1.178 & 1.207 & 6.6\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Pressure appears with concurrency.} At concurrency one the midterm's budgets never evicted anything (\RP{} 0.295--0.296 for every policy). With $N$ agents on the same pool, LRU starts to lose prefixes that are still in use: on the E1 tree B0's \RP{} rises to 0.301 at $N{=}16$ and 0.324 at $N{=}32$ under $B_{\max}$, and to 0.388 at 25\% $B_{\max}$ with $N{=}12$ (Table~\ref{tab:conc}). The two lifecycle policies stay at 0.295--0.296 up to $N{=}32$ under $B_{\max}$.
+
+\paragraph{Makespan.} Where B0's \RP{} rises, closing branches shortens the makespan (Fig.~\ref{fig:conc}). B1\_branch reaches 0.952 [0.939, 0.966] on the E1 tree at $N{=}32$, 0.879 [0.859, 0.900] with more revisits and 0.850 [0.797, 0.904] on the stress tree at $N{=}16$. A0 beats LRU only under the heaviest pressure: 0.887 [0.843, 0.931] on the stress tree at $N{=}16$, 0.969 [0.945, 0.994] and 0.979 [0.966, 0.991] on the revisit tree ($N{=}32$ at $B_{\max}$, $N{=}8$ at 25\%). Elsewhere it ties LRU or is up to 6\% slower. Without pressure ($N{=}8$ under $B_{\max}$) B1\_branch ties LRU and A0 is 5\% slower. On the real traces, which never branch, every ratio lies within 0.991--1.013 and only one interval excludes 1 (A0 0.995 [0.993, 0.998] at $N{=}16$). The H200 repetition of the E1 tree reproduces the A100 ratios (B1\_branch 0.956 against 0.952 at $N{=}32$).
+
+\paragraph{Outputs.} On the synthetic workloads every request generates the same tokens under A0, B1\_branch and B0 in every cell, including the saturated ones (over 66{,}000 requests per policy pair). On the real traces only 70--81\% of the requests match B0, but two B0 runs with a different task order match each other just as often (70--76\%): the difference comes from batching, not from the policy.
+
+\paragraph{Why A0 trails B1\_branch.} A lifecycle event is served between batches, so the agent that sent it waits for the running batch. The handler itself takes 0.2 ms on average, but the round trip takes 43 ms per event on the E1 tree at $N{=}8$ and 267 ms at $N{=}32$. These waits add up to 2--11\% of A0's task time on the branching workloads and grow with $N$. B1\_branch issues one call per abandon, a session close of 5--21 ms on the same cells; on the stress tree at $N{=}16$ it waits 0.6 s per task against A0's 30 s. Net of the caller's wait, as in the analysis at concurrency one, A0's per-task speedup is at or above B1\_branch's at the high-pressure points (1.084 against 1.047 on the E1 tree at $N{=}32$, 1.207 against 1.178 on the stress tree) and 1--3\% below it at moderate pressure. A0's switch TTFT also looks far lower (p50 180--200 ms against 0.7--2.0 s for B0 on the E1 tree), but we do not count it as a gain: non-switch requests show the same drop, end-to-end request latency is unchanged (p50 2{,}699 against 2{,}656 ms at $N{=}8$) and the makespan is worse.
+
+\paragraph{Unreliable events.} With the E4 perturbation, B1\_branch loses its advantage under concurrency as it did with one agent: at $B_{\max}$ and $N{=}32$ its makespan goes from 0.952 to 1.020 [1.012, 1.029] and its \RP{} (0.332) exceeds LRU's (0.323), because a missing close leaves a session pinned. A0 keeps the lowest \RP{} (0.308), yet its raw makespan is 1.048 [1.046, 1.051]. We had expected A0 to be at least as fast as B1\_branch here, and it is not; only net of the event wait is it ahead (per-task speedup 1.062 [1.054, 1.071] against 0.976 [0.975, 0.977]).
+
+\paragraph{Past saturation.} The stress tree with $N{=}32$ is the declared saturation point. Within the 1{,}080 s cap B1\_branch finishes all 32 tasks in each of the three seeds, B0 finishes 93--96\% of the requests (1, 5 and 10 tasks), and A0 finishes 70--72\% of the requests and no task, with \RP{} 0.747 against 0.515 for B0 and 0.451 for B1\_branch. The logs show the cause. Ownership refers to radix node ids. When LRU evicts a prefix that several open branches share and one of them recomputes it, the new nodes are known only to that branch, and its abandon frees them although its siblings still need them. We compared each abandon with the same event at $N{=}4$: at $N{=}8$ and 16 it frees the same tokens (0 of 1{,}376 events differ), while at $N{=}32$ 66--70\% of the abandons free more, 1.74--1.81 times the reference. Outputs stay identical, so the exactness contract holds, but about 3.3M tokens of live prefix state per cell are thrown away and recomputed.
+
+\paragraph{What works and what does not.} Works: exact, reference-safe reclamation (29/29 cases, E0, 0 failures); robust degradation when events are lost; a clear, measurable reduction in recomputation and eviction under pressure. With concurrent agents, closing branches shortens makespan by 5--15\% once the pool is under pressure. Does not: any end-to-end gain at concurrency one; any advantage over one session per branch when events are reliable; the CPU tier, whose cost exceeds its hits on these workloads; the scheduler-synchronous event path, which costs A0 more time than reclamation saves except at the highest pressure; ownership by node id past saturation.
 
 \section{Conclusion and Discussion}
-\paragraph{Takeaways.} Explicit branch lifecycle information lets a serving engine free exactly the state an agent no longer needs, safely and without touching outputs. On a 7B model at concurrency one, however, the KV budget is rarely the bottleneck: a task fits at the midterm's budgets, and under an artificial working-set budget the saved prefill is a small fraction of a decode-dominated request. Where lifecycle signals are reliable, SGLang's existing session API used per branch captures the same benefit; AgentCache's edge is robustness when close events are missing or late.
+\paragraph{Takeaways.} Explicit branch lifecycle information lets a serving engine free exactly the state an agent no longer needs, safely and without touching outputs. On a 7B model at concurrency one, however, the KV budget is rarely the bottleneck: a task fits at the midterm's budgets, and under an artificial working-set budget the saved prefill is a small fraction of a decode-dominated request. With 4--32 agents on one GPU the budget does become the bottleneck, and closing finished branches then shortens the makespan of a task set by 5--15\%. Where lifecycle signals are reliable, SGLang's existing session API used per branch captures that benefit at almost no cost. AgentCache's edge is lower recomputation when close events are missing or late, but its events are served synchronously by the scheduler, and that wait cancels the saving except at the highest pressure.
 
-\paragraph{Limitations.} Single GPU, one 7B model, concurrency one, 128-token outputs; synthetic trees at depth 2 (4$\times$4 on 3 tasks only); E2 at one seed; real traces without branching; top-20 log-probabilities instead of full logits; budgets defined on a cap we impose, not on natural memory exhaustion; some E2 points on A40/H200 rather than A100.
+\paragraph{Limitations.} Single GPU, one 7B model, 128-token outputs; concurrency one in E0--E4; synthetic trees at depth 2 (4$\times$4 on 3 tasks only); E2 at one seed; real traces without branching; top-20 log-probabilities instead of full logits; budgets defined on a cap we impose, not on natural memory exhaustion; some E2 points on A40/H200 rather than A100. In E5 the agents are closed-loop with no tool latency, the branching workloads are synthetic, only B0, B1\_branch and A0 were run, the E4 part was added after the first results, and evicted-token counters were not exported.
 
-\paragraph{Future work.} An untested hypothesis is that the policy could matter with many concurrent agents on one GPU, long contexts and larger models, if KV capacity rather than decode bounds throughput, so that freeing a closed branch admits another request. Our data do not support or refute it: at the midterm's budgets even four of our tasks would fit in GPU memory, and B1\_branch already matches A0 when events are reliable. Lower-cost events (piggybacked on the next request instead of a separate call), lifecycle-aware admission control, and traces from agents that actually branch (tree search over fixes) are the next steps.
+\paragraph{Future work.} E5 points to three changes. First, cheaper events: piggybacked on the next request or applied asynchronously, they would remove the wait that now costs A0 up to 11\% of task time. Second, ownership keyed by token prefix instead of node id, so that a recomputed prefix stays protected and reclamation remains correct past saturation. Third, lifecycle-aware admission control: the saturation point shows that no eviction policy helps once live state exceeds the pool, so the engine should use branch state to decide how many agents to admit. Larger models, longer contexts and traces from agents that actually branch (tree search over fixes) remain untested.
 
 \section*{Team Member Contributions}
 {\raggedright
@@ -263,9 +349,11 @@ At concurrency one, each request costs $\sim$1.68 s, of which the time to first 
 
 \textbf{Samuel Giovanetti} owned host-tier integration, transfer synchronization and baseline memory profiling: the A1 host tier on HiCache (host-side reclamation, suspend deprioritization and deferred retries in \texttt{cache.py}), the synchronous-transfer variant (\texttt{--agentcache-sync-transfers}), the $B_{\max}$ calibration and the B0--B3 baselines with their memory and transfer metrics (\texttt{agentcache/analysis.py}). He also wrote the plugin entry point (\texttt{plugin.py}) and the GPU acceptance suite (\texttt{engine/acceptance.py}), the final configurations and Delta drivers (\texttt{aws/prepare\_final.py}, \texttt{delta/}), ran the E0--E4 and real-trace experiments on Delta, and produced the results and this report.
 
-Both authors designed the method and the evaluation protocol in the midterm report.\par}
+Both authors designed the method and the evaluation protocol in the midterm report. The concurrent follow-up (E5) combines Samuel's proposal to share one GPU among several agents with Nayan's proposal to add trace variants in which abandoning a subtree should help; Samuel wrote its runner, protocol and analysis (\texttt{sandbox/concurrency/}) and ran it on Delta.
 
-\begin{thebibliography}{12}
+\textbf{Code:} \url{https://github.com/SinghNayanKumar/Agent-Cache}.\par}
+
+\begin{thebibliography}{16}
 \bibitem{sglang} L. Zheng et al. SGLang: Efficient Execution of Structured Language Model Programs. NeurIPS, 2024. \url{https://arxiv.org/abs/2312.07104}.
 \bibitem{pagedattention} W. Kwon et al. Efficient Memory Management for Large Language Model Serving with PagedAttention. SOSP, 2023. \url{https://arxiv.org/abs/2309.06180}.
 \bibitem{hicache} SGLang contributors. Hierarchical KV Caching (HiCache). Documentation, accessed November 3, 2026. \href{https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/hicache.mdx}{SGLang HiCache documentation}.
@@ -278,6 +366,10 @@ Both authors designed the method and the evaluation protocol in the midterm repo
 \bibitem{swebench} C. E. Jimenez et al. SWE-bench: Can Language Models Resolve Real-world GitHub Issues? ICLR, 2024. \url{https://www.swebench.com/lite.html}.
 \bibitem{sweagent} J. Yang et al. SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering. NeurIPS, 2024. \url{https://arxiv.org/abs/2405.15793}.
 \bibitem{qwencoder} B. Hui et al. Qwen2.5-Coder Technical Report. 2024. \url{https://arxiv.org/abs/2409.12186}.
+\bibitem{kvflow} Z. Pan et al. KVFlow: Efficient Prefix Caching for Accelerating LLM-Based Multi-Agent Workflows. NeurIPS, 2025. \url{https://arxiv.org/abs/2507.07400}.
+\bibitem{pbkv} H. Zheng et al. Efficient Serving for Dynamic Agent Workflows with Prediction-based KV-Cache Management. 2026. \url{https://arxiv.org/abs/2605.06472}.
+\bibitem{tokencake} Z. Bian et al. TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications. 2025. \url{https://arxiv.org/abs/2510.18586}.
+\bibitem{continuum} H. Li et al. Continuum: Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live. 2025. \url{https://arxiv.org/abs/2511.02230}.
 \end{thebibliography}
 
 \end{document}
