@@ -1,0 +1,66 @@
+== base b4 d2 p2048 r0.25 (32 tasks)
+  B_max     N= 1: B0 0.285  PRIO 0.285  A0 0.286
+  B_max     N= 4: B0 0.285  PRIO 0.285  A0 0.286
+  B_max     N= 8: B0 0.287  PRIO 0.285  A0 0.286
+  B_max     N=16: B0 0.294  PRIO 0.285  A0 0.286
+  B_max     N=32: B0 0.330  PRIO 0.285  A0 0.286
+  25% B_max N= 1: B0 0.285  PRIO 0.285  A0 0.286
+  25% B_max N= 4: B0 0.294  PRIO 0.285  A0 0.286
+  25% B_max N= 8: B0 0.325  PRIO 0.287  A0 0.288
+  25% B_max N=16: B0 0.910  PRIO 0.910  A0 0.945
+  25% B_max N=32: B0 0.984  PRIO 0.984  A0 0.995
+== revisit b4 d2 p2048 r0.75 (32 tasks)
+  B_max     N= 1: B0 0.213  PRIO 0.213  A0 0.213
+  B_max     N= 4: B0 0.213  PRIO 0.213  A0 0.213
+  B_max     N= 8: B0 0.214  PRIO 0.213  A0 0.213
+  B_max     N=16: B0 0.226  PRIO 0.213  A0 0.213
+  B_max     N=32: B0 0.313  PRIO 0.246  A0 0.246
+  25% B_max N= 1: B0 0.213  PRIO 0.213  A0 0.213
+  25% B_max N= 4: B0 0.227  PRIO 0.213  A0 0.213
+  25% B_max N= 8: B0 0.311  PRIO 0.239  A0 0.240
+  25% B_max N=16: B0 0.936  PRIO 0.935  A0 0.970
+  25% B_max N=32: B0 0.987  PRIO 0.987  A0 0.997
+== wide b8 d2 p2048 r0.5 (32 tasks)
+  B_max     N= 1: B0 0.227  PRIO 0.227  A0 0.227
+  B_max     N= 4: B0 0.235  PRIO 0.227  A0 0.227
+  B_max     N= 8: B0 0.237  PRIO 0.227  A0 0.227
+  B_max     N=16: B0 0.268  PRIO 0.228  A0 0.228
+  B_max     N=32: B0 0.334  PRIO 0.282  A0 0.282
+  25% B_max N= 1: B0 0.234  PRIO 0.227  A0 0.227
+  25% B_max N= 4: B0 0.268  PRIO 0.229  A0 0.229
+  25% B_max N= 8: B0 0.334  PRIO 0.281  A0 0.281
+  25% B_max N=16: B0 0.964  PRIO 0.963  A0 0.975
+  25% B_max N=32: B0 0.989  PRIO 0.989  A0 0.998
+== deep b3 d3 p2048 r0.5 (32 tasks)
+  B_max     N= 1: B0 0.187  PRIO 0.187  A0 0.187
+  B_max     N= 4: B0 0.187  PRIO 0.187  A0 0.187
+  B_max     N= 8: B0 0.191  PRIO 0.187  A0 0.187
+  B_max     N=16: B0 0.199  PRIO 0.187  A0 0.187
+  B_max     N=32: B0 0.248  PRIO 0.203  A0 0.204
+  25% B_max N= 1: B0 0.187  PRIO 0.187  A0 0.187
+  25% B_max N= 4: B0 0.198  PRIO 0.187  A0 0.187
+  25% B_max N= 8: B0 0.246  PRIO 0.207  A0 0.208
+  25% B_max N=16: B0 0.966  PRIO 0.966  A0 0.980
+  25% B_max N=32: B0 0.988  PRIO 0.988  A0 0.996
+== long obs b4 d2 p6144 r0.5 (32 tasks)
+  B_max     N= 1: B0 0.317  PRIO 0.317  A0 0.317
+  B_max     N= 4: B0 0.328  PRIO 0.317  A0 0.317
+  B_max     N= 8: B0 0.343  PRIO 0.317  A0 0.317
+  B_max     N=16: B0 0.434  PRIO 0.361  A0 0.361
+  B_max     N=32: B0 0.962  PRIO 0.961  A0 0.983
+  25% B_max N= 1: B0 0.326  PRIO 0.317  A0 0.317
+  25% B_max N= 4: B0 0.438  PRIO 0.381  A0 0.382
+  25% B_max N= 8: B0 0.934  PRIO 0.932  A0 0.954
+  25% B_max N=16: B0 0.990  PRIO 0.990  A0 0.994
+  25% B_max N=32: B0 0.997  PRIO 0.997  A0 0.999
+== wide+long b6 d2 p4096 r0.75 (32 tasks)
+  B_max     N= 1: B0 0.239  PRIO 0.239  A0 0.239
+  B_max     N= 4: B0 0.252  PRIO 0.239  A0 0.239
+  B_max     N= 8: B0 0.263  PRIO 0.239  A0 0.239
+  B_max     N=16: B0 0.384  PRIO 0.298  A0 0.298
+  B_max     N=32: B0 0.814  PRIO 0.813  A0 0.907
+  25% B_max N= 1: B0 0.251  PRIO 0.239  A0 0.239
+  25% B_max N= 4: B0 0.384  PRIO 0.307  A0 0.307
+  25% B_max N= 8: B0 0.419  PRIO 0.416  A0 0.417
+  25% B_max N=16: B0 0.995  PRIO 0.995  A0 0.998
+  25% B_max N=32: B0 0.997  PRIO 0.997  A0 0.999

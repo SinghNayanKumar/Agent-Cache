@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Several experiments in parallel inside one multi-GPU job (interactive QoS = 1 job per user,
+# but no per-user GPU cap, so one job with N GPUs runs N lanes at once).
+# Usage: sbatch -p gpuH200x8-interactive --gpus-per-node=4 --cpus-per-task=12 --mem=192g \
+#          --time=00:59:00 delta/multi.sbatch delta/lanes_h200.txt
+# LANEFILE: one line per GPU, read when the job STARTS (so it can be edited while pending).
+# Line i = modes run in order on GPU i. A mode stays on one lane (one GPU type per run).
+# Exit 75 = out of time, resume by resubmitting (finished modes get logs/chain_done_MODE).
+#SBATCH --account=bjyy-delta-gpu
+#SBATCH --nodes=1
+#SBATCH --job-name=ac_multi
+#SBATCH --output=logs/slurm-%j.out
+set -uo pipefail
+cd "${SLURM_SUBMIT_DIR:-.}"
+export CONTAINER=delta/container.sh
+if end="$(squeue -h -j "${SLURM_JOB_ID:-0}" -o %e 2>/dev/null)" && [[ -n "$end" ]]; then
+  export AGENTCACHE_DEADLINE=$(( $(date -d "$end" +%s) - 180 ))
+fi
+nvidia-smi --query-gpu=index,name,memory.total --format=csv || true
+IFS=, read -ra G <<< "${CUDA_VISIBLE_DEVICES:-}"
+mapfile -t L < <(grep -v '^[[:space:]]*#' "$1" | sed '/^[[:space:]]*$/d')
+echo "$(date '+%F %T') job ${SLURM_JOB_ID:-?} gpus=${CUDA_VISIBLE_DEVICES:-none} lanes=${#L[@]}" >> logs/multi.log
+lane() {
+  local i=$1; shift
+  local mode r
+  for mode in "$@"; do
+    [[ -e logs/chain_done_$mode ]] && continue
+    AGENTCACHE_RUN="delta_$mode" CUDA_VISIBLE_DEVICES="${G[$i]}" \
+      AGENTCACHE_PORT=$(( 20000 + (${SLURM_JOB_ID:-0} % 2000) * 8 + i )) \
+      bash aws/run.sh "$mode" >> "logs/multi_lane${i}_$mode.log" 2>&1
+    r=$?
+    echo "$(date '+%F %T') job ${SLURM_JOB_ID:-?} lane $i gpu ${G[$i]} $mode rc=$r" >> logs/multi.log
+    if [[ $r == 0 ]]; then touch "logs/chain_done_$mode"; else return $r; fi
+  done
+}
+pids=()
+for i in "${!L[@]}"; do
+  (( i < ${#G[@]} )) || { echo "lane $i: no GPU left" >> logs/multi.log; break; }
+  # shellcheck disable=SC2086
+  lane "$i" ${L[$i]} & pids+=($!)
+done
+rc=0
+for p in "${pids[@]}"; do
+  wait "$p"; r=$?
+  if [[ $r == 75 ]]; then rc=75; elif [[ $r != 0 && $rc == 0 ]]; then rc=$r; fi
+done
+exit $rc

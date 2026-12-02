@@ -1,0 +1,2 @@
+[sglang.srt.plugins]
+agentcache = agentcache_sglang.plugin:load

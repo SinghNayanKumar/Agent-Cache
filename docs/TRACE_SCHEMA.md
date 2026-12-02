@@ -41,4 +41,12 @@ For midterm fixed-length replay, use max_new_tokens=128 throughout. To use recor
 
 Store original log hashes, task split manifest, tokenizer revision, chat-template hash, agent revision and event provenance. The validator checks structural consistency, not the truth of source labels. Manually audit at least two converted trajectories against original logs.
 
-The bundled generator creates a fixed fan-out/revisit topology. It does not implement arbitrary search depth, randomized revisit probability, real SWE-bench acquisition or log-specific parsing; those are extensions after the midterm core works.
+## Generators
+
+- `make-traces` (midterm, unchanged): fixed fan-out of depth 1, every branch revisited.
+- `make-tree` (`meta.generator = "tree-v1"`): depth-first search tree with `--branching`, `--depth`, `--payload` and `--revisit` probability. Each node forks from its parent's full prompt, adds one observation, is explored, then is either suspended for a later revisit or abandoned at that moment. `meta.params` and `meta.shape` record the configuration.
+- `make-sweep --spec configs/e2_sweep.json`: one-factor-at-a-time E2 manifests plus the linear control and an `index.json`.
+- `perturb` (E4): withholds a fraction of non-final close events until just before the task's last close and delays others by a fixed number of events. Request prompts and order are unchanged (asserted); `meta.perturbation` records the parameters and counts.
+- `convert-messages`: recorded chat trajectories (`{task_id, messages, source}` as JSON or JSONL) to an append-only manifest. A turn whose templated prompt is not an extension of the previous one forks `rewriteN` at the verified common prefix with `label: "serialization_rewrite"` and closes the old handle; turns exceeding the context are truncated and counted. Real SWE-bench acquisition remains with the agent logs.
+
+`validate` also reports `max_task_working_set_tokens`, the distinct KV footprint of the largest task (prompt trie plus generated tokens), used as the budget basis.

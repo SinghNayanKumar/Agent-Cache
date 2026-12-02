@@ -1,0 +1,2 @@
+# A40x4-interactive lane, 1 GPU (2-GPU jobs waited 3-4 h on 27/11)
+real_ac e2_ac

@@ -1,0 +1,4 @@
+# One line per GPU (same GPU model for the whole job). Modes: conc_<variant>_<bmax|q>, single_<variant> (run_conc.sh).
+single_revisit conc_revisit_bmax conc_revisit_q conc_real_bmax conc_base_bmax conc_revisit2_bmax
+single_long conc_widelong_bmax conc_widelong_q conc_real_q conc_base_q conc_widelong2_bmax
+single_widelong conc_wide_bmax conc_wide_q conc_long_bmax conc_long_q conc_revisit2_q conc_widelong2_q

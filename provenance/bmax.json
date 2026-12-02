@@ -1,0 +1,12 @@
+{
+  "bmax_tokens": 316167,
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "mem_fraction_static": 0.8,
+  "context_length": 16384,
+  "gpu": {
+    "gpu_mem_used_mib": 0.0,
+    "gpu_mem_total_mib": 40960.0,
+    "gpu_util_pct": 0.0
+  },
+  "engine": "docker://lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f"
+}

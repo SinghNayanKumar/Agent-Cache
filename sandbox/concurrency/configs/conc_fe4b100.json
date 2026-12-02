@@ -1,0 +1,45 @@
+{
+  "model_path": "/work/nvme/bjyy/sgiovanetti/hf/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "tokenizer_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "sglang_commit": "docker://lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+  "agentcache_patch_commit": "sha256:bb9488647d2345047937",
+  "dtype": "bfloat16",
+  "context_length": 16384,
+  "mem_fraction_static": 0.8,
+  "page_size": 1,
+  "policies": [
+    "B0",
+    "B1_branch",
+    "A0"
+  ],
+  "hicache_ratio": 2.0,
+  "hicache_write_policy": "write_through",
+  "hicache_io_backend": "kernel",
+  "enable_metrics": true,
+  "memory_sample_s": 0.5,
+  "repeats": 1,
+  "seed": 100,
+  "port": 30000,
+  "startup_timeout_s": 900,
+  "request_timeout_s": 600,
+  "warmup_requests": 2,
+  "extra_server_args": [],
+  "agentcache_server_args": [
+    "--radix-cache-backend",
+    "agentcache"
+  ],
+  "engine_image_digest": "docker://lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+  "engine_provenance_kind": "docker_repo_digest",
+  "engine_pythonpath": "/work/nvme/bjyy/sgiovanetti/Agent-Cache/engine",
+  "engine_env": {
+    "SGLANG_UNIFIED_RADIX_TREE_CORE_BACKEND": "python"
+  },
+  "concurrency": [
+    32
+  ],
+  "budgets": [
+    316167
+  ],
+  "cell_cap_s": 2000
+}

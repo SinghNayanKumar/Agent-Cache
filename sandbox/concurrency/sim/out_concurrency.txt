@@ -1,0 +1,23 @@
+60 tasks; capacities in tokens; R/P per policy
+calibration (N=1, cache reset per task, first 10 tasks = seed 100):
+  0.25 ws (11446): B0 0.321  PRIO 0.296  A0 0.297
+  0.50 ws (22892): B0 0.302  PRIO 0.292  A0 0.293
+  1.00 ws (45783): B0 0.292  PRIO 0.292  A0 0.293
+shared cache 316167 tokens = B_max (A100, measured):
+  N= 1: B0 0.290 (evicted 2436k)  PRIO 0.290 (evicted 2436k)  A0 0.291 (evicted 0k)
+  N= 2: B0 0.290 (evicted 2434k)  PRIO 0.290 (evicted 2434k)  A0 0.291 (evicted 0k)
+  N= 4: B0 0.290 (evicted 2434k)  PRIO 0.290 (evicted 2434k)  A0 0.291 (evicted 0k)
+  N= 8: B0 0.291 (evicted 2449k)  PRIO 0.290 (evicted 2434k)  A0 0.291 (evicted 0k)
+  N=12: B0 0.294 (evicted 2485k)  PRIO 0.290 (evicted 2434k)  A0 0.291 (evicted 0k)
+  N=16: B0 0.296 (evicted 2500k)  PRIO 0.290 (evicted 2434k)  A0 0.291 (evicted 0k)
+  N=24: B0 0.302 (evicted 2559k)  PRIO 0.290 (evicted 2434k)  A0 0.291 (evicted 0k)
+  N=32: B0 0.321 (evicted 2737k)  PRIO 0.290 (evicted 2435k)  A0 0.291 (evicted 0k)
+shared cache 79042 tokens = 25% B_max:
+  N= 1: B0 0.290 (evicted 2671k)  PRIO 0.290 (evicted 2671k)  A0 0.291 (evicted 0k)
+  N= 2: B0 0.290 (evicted 2683k)  PRIO 0.290 (evicted 2671k)  A0 0.291 (evicted 0k)
+  N= 4: B0 0.296 (evicted 2740k)  PRIO 0.290 (evicted 2672k)  A0 0.291 (evicted 0k)
+  N= 8: B0 0.322 (evicted 2987k)  PRIO 0.290 (evicted 2672k)  A0 0.291 (evicted 0k)
+  N=12: B0 0.344 (evicted 3193k)  PRIO 0.330 (evicted 3060k)  A0 0.331 (evicted 409k)
+  N=16: B0 0.814 (evicted 7397k)  PRIO 0.812 (evicted 7377k)  A0 0.834 (evicted 6610k)
+  N=24: B0 0.890 (evicted 8075k)  PRIO 0.888 (evicted 8057k)  A0 0.904 (evicted 7661k)
+  N=32: B0 0.991 (evicted 8978k)  PRIO 0.991 (evicted 8978k)  A0 0.995 (evicted 8963k)

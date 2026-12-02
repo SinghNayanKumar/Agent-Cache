@@ -1,0 +1,2 @@
+# 1 A100 (gpuA100x4-interactive). 3-GPU jobs waited >2.5 h on 28/11 night, so 1 GPU per job. Same modes as lanes_conc.txt line 1-2.
+single_revisit single_long conc_revisit_bmax conc_widelong_bmax conc_revisit_q conc_widelong_q conc_real_bmax conc_real_q conc_revisit2_bmax conc_widelong2_bmax conc_base_bmax conc_base_q

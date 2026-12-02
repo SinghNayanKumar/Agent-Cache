@@ -1,0 +1,4 @@
+# gpuA100x8-interactive, 2 GPU, multi2.sbatch (per-mode locks). 28/11 16:05 CST: no B3 here (job 24732327, without
+# locks, runs it until it ends); the A100x4 chain takes whatever is not held.
+e2_ac_tail e3_sync e1_bmax_b1_ac
+e1_bmax_b1_ac e2_ac_tail e3_sync

@@ -1,0 +1,22 @@
+{
+ "split": "heldout",
+ "base": {
+  "tasks": 10,
+  "prefix": 2048,
+  "payload": 2048,
+  "branching": 4,
+  "depth": 2,
+  "output_tokens": 128,
+  "revisit": 0.25,
+  "seed": 102
+ },
+ "axes": {},
+ "linear_control": {
+  "tasks": 10,
+  "prefix": 2048,
+  "payload": 512,
+  "appends": 4,
+  "output_tokens": 128,
+  "seed": 102
+ }
+}
